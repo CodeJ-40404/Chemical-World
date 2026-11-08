@@ -4,6 +4,22 @@
 
 ---
 
+## Unreleased / 未发布 — UTF-8 Console Text Fix
+
+- MSVC now compiles source and execution character sets as UTF-8 (`/utf-8`) in Debug/Release and Win32/x64 configurations.
+- The game already switches the Windows console input/output code pages to UTF-8 at startup. Together, these settings prevent Chinese string literals from being compiled in the system locale and then misread as UTF-8 at runtime.
+- Chinese glyph rendering still depends on the terminal font. Use Windows Terminal or another UTF-8-capable console with a CJK font if characters appear as empty boxes.
+- Verified with an MSBuild Debug x64 build (`EXIT CODE = 0`).
+
+## 未发布 — UTF-8 控制台文本修复
+
+- MSVC 的 Debug/Release、Win32/x64 配置统一启用 `/utf-8`，确保源码和执行字符集均为 UTF-8。
+- 游戏启动时已将 Windows 控制台输入/输出代码页设为 UTF-8。两项设置配合后，可避免中文字符串按系统本地代码页编译、运行时却被当作 UTF-8 解读而乱码。
+- 中文字形仍取决于终端字体；若显示为空框，请使用 Windows Terminal 等 UTF-8 终端并选择包含 CJK 字形的字体。
+- 已通过 MSBuild Debug x64 构建验证（`EXIT CODE = 0`）。
+
+---
+
 <a id="english"></a>
 # v1.3.2 — Electrolysis Update
 

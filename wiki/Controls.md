@@ -53,6 +53,12 @@
 > **EN / 中文：** Only uppercase anchors match (`isNear(...,'Z',...)`); lowercase helper tiles never trigger.
 > 只有大写锚点会匹配，小写辅助格永不触发。
 
+## 🈶 Chinese text / 中文显示
+
+**EN:** The MSVC project uses `/utf-8`, and startup sets both Windows console code pages to UTF-8. Rebuild after pulling this change. If text is still garbled or shown as boxes, use Windows Terminal (or another UTF-8 terminal) and a font with CJK glyphs; classic console hosts may not render all Unicode symbols correctly.
+
+**中文：** MSVC 工程已启用 `/utf-8`，启动时也会将 Windows 控制台输入、输出代码页设为 UTF-8。拉取此改动后请重新编译。如果仍乱码或显示为空框，请使用 Windows Terminal 等 UTF-8 终端，并选择包含 CJK 字形的字体；旧式控制台宿主可能无法正确显示全部 Unicode 符号。
+
 ---
 
 ## 🖥️ FTXUI fullscreen UIs / 全屏界面通用操作

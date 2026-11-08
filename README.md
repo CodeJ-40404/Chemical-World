@@ -98,6 +98,12 @@ Chemical-World/
 | Platform: Windows 10/11 (console must support ANSI color) | 平台：Windows 10/11（控制台需支持 ANSI 颜色） |
 | Build Tool: MSBuild or Visual Studio IDE | 构建工具：MSBuild 或 Visual Studio IDE |
 
+### UTF-8 console text / UTF-8 控制台文本
+
+The project enables MSVC `/utf-8` for all Debug/Release and Win32/x64 configurations. At startup, the game sets the Windows console input and output code pages to UTF-8. Use Windows Terminal or another UTF-8-capable terminal with a CJK font; `/utf-8` cannot provide missing glyphs in the terminal font.
+
+项目已为 Debug/Release、Win32/x64 全部配置启用 MSVC `/utf-8`；游戏启动时也会将 Windows 控制台输入与输出代码页切换为 UTF-8。请使用 Windows Terminal 等 UTF-8 终端，并选择包含 CJK 字形的字体；`/utf-8` 无法补齐终端字体缺失的字形。
+
 ### Dependencies / 依赖库
 
 | Library / 库 | Version | Purpose / 用途 | Path / 路径 |
@@ -136,7 +142,7 @@ Output: `d:\c++\repos\Chemical-World\Chemical-World\x64\Debug\Chemical-World.exe
 | EN | 中文 |
 |----|------|
 | Naming: `PascalCase` for classes, `camelCase` for functions/variables, no prefix for private members | 命名：类名 `PascalCase`，函数/变量 `camelCase`，私有成员无前缀 |
-| Comments: Chinese allowed, but in-game display text **must use English + ASCII** (to avoid terminal corruption) | 注释：中文注释允许，但游戏内显示文本请使用 **英文 + ASCII**（避免终端乱码） |
+| Text encoding: source/execution character sets use UTF-8; Chinese display also requires a CJK-capable terminal font | 文本编码：源码与执行字符集使用 UTF-8；中文显示还需要终端字体包含 CJK 字形 |
 | Single-file constraint: All logic stays in `Chemical-World.cpp` (~4500 lines) | 单文件约束：所有逻辑写在 `Chemical-World.cpp` 一个文件里（约 4500 行） |
 | FTXUI pattern: Avoid `[&]` capturing local vectors that Menu/Renderer then hold by reference — will dangle | FTXUI 模式：避免在 setupUI 局部 lambda 中 `[&]` 捕获局部 vector 然后让 Menu/Renderer 持有引用 —— 会悬空 |
 

@@ -63,6 +63,11 @@
 | Compiler: MSVC 2022 / C++20 / x64 | 编译：MSVC 2022 / C++20 / x64 |
 | UI: FTXUI 6.1.9 (fullscreen + 100ms ticker) | UI：FTXUI 6.1.9（全屏 + 100ms ticker） |
 | Platform: Windows 10/11 (ANSI console) | 平台：Windows 10/11（ANSI 控制台） |
+| Source encoding: MSVC `/utf-8`; console code pages: UTF-8 | 源码编码：MSVC `/utf-8`；控制台代码页：UTF-8 |
 | Save: v7 binary/text hybrid, v2+ compatible | 存档：v7 二进制文本混合，兼容 v2+ |
+
+**EN:** If Chinese appears as mojibake or empty boxes, rebuild with the checked-in project configuration and use a UTF-8 terminal with a CJK-capable font (for example, Windows Terminal). The project controls compiler/runtime encoding; the terminal supplies the glyphs.
+
+**中文：** 若中文显示为乱码或空框，请用项目配置重新编译，并使用支持 UTF-8 且字体包含 CJK 字形的终端（例如 Windows Terminal）。项目负责编译/运行时编码，字形由终端字体提供。
 
 See [README](../README.md) for build instructions. / 构建方法见 [README](../README.md)。
